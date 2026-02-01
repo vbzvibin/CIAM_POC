@@ -1,0 +1,5 @@
+Timestamp: 2026-01-18 10:00:00.123
+CorrelationId: 54321-abcd-1234
+Message: AADB2C90205: This application does not have sufficient permissions against this web resource to perform the operation.
+Resource: https://graph.microsoft.com/v1.0/me
+Details: The token does not have the required scopes 'User.Read'.

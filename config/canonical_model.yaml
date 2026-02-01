@@ -1,0 +1,21 @@
+required:
+  claimsProviders:
+    - name
+    - technicalProfiles
+  technicalProfiles:
+    - protocol
+    - metadata:
+        - authorization_endpoint
+        - token_endpoint
+    - outputClaims
+  certificates:
+    - signing
+    - encryption
+  userJourneys:
+    - orchestrationSteps
+optional:
+  loginIdentifier:
+    - email
+    - uniqueId
+  claims:
+    - extension_customAttribute

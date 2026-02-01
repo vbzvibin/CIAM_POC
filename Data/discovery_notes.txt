@@ -1,0 +1,10 @@
+Meeting Date: 2026-01-15
+Client: ACME Corp
+Attendees: John Doe (ACME), Jane Smith (Neurealm)
+
+Notes:
+- They use Salesforce as their primary IDP via SAML.
+- They require Email and EmployeeID to be passed in the token.
+- Users must retrive MFA if logging in from a new device.
+- Token lifetime should be 60 minutes.
+- They have about 50k users to migrate.

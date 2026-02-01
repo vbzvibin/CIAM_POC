@@ -1,0 +1,6 @@
+{
+  "protocol": "OIDC",
+  "scopes": ["openid", "email"],
+  "response_types": ["code", "id_token"],
+  "token_endpoint_auth_method": "none"
+}

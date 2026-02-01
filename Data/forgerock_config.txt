@@ -1,0 +1,9 @@
+IDP Configuration (ForgeRock AM):
+Realm: /customers
+EntityID: https://idp.acme.com/am
+SingleSignOnService: https://idp.acme.com/am/SSORedirect/metaAlias/customers/idp
+AttributeMapping:
+  mail -> email
+  sn -> surname
+  givenName -> firstname
+SigningCert: MIIDXtCCAkWgAwIBAg...

@@ -1,0 +1,79 @@
+Neurealm Migration Studio - Product Guide
+
+1. Executive Summary: The "Why"
+   "We are building an AI-Powered Migration Factory to move 250+ IDPs from ForgeRock to Azure B2C with Zero Defects."
+
+Key Value Props
+Risk Reduction (Zero Production Failures):
+Problem: Manual configuration is error-prone. One typo brings down Prod.
+Solution: Deterministic Validation checks every policy against a Golden Standard. Drift Detection ensures Prod matches Non-Prod exactly where it matters.
+Acceleration (10x Faster Onboarding):
+Problem: Interpreting legacy ForgeRock scripts takes hours per IDP.
+Solution: AI Mapper instantly translates legacy config to B2C XML. Automated Checklists generate dynamic tasks.
+Intelligence (Self-Healing):
+Problem: Troubleshooting handshake failures is a "black box".
+Solution: Diagnostics Engine analyzes logs and explains exactly why a login failed and how to fix it. 2. Technical Architecture & Requirements
+System Methodology (The 10-Step Engine)
+The tool operates on a "Configuration-Driven" core supplemented by AI intelligence.
+
+Foundation: Uses
+canonical_model.yaml
+as the single source or truth for validation rules (Blocker/Warning/Info).
+Access: Retrieves B2C policies via Microsoft Graph (Read-Only).
+Parsing: Deterministically converts XML policies to structured dictionaries (ClaimsProviders, TechnicalProfiles).
+Validation: Hard-coded rule engine checks for mandatory elements before AI involvement.
+AI Reasoning: Uses Gemini (Flash 2.5) to explain why a validation failed and suggest XML fixes.
+Scoring: Calculates "Red/Amber/Green" readiness status based on rule severity.
+Reporting: Outputs detailed Markdown/JSON reports for engineering review.
+Verification: Test suite with "Known Good" and "Known Bad" policies.
+Packaging: Delivered as a Streamlit Web Application ("Migration Studio").
+Governance: Requires manual engineer approval for all AI-generated suggestions.
+Functional Capabilities (AI Use-Case Backlog)
+Epic 1: Configuration Validation
+UC-01 Completeness Checker: Flags missing Claims, TPs, and Metadata.
+UC-02 Drift Detection: Diffs Non-Prod vs Prod XMLs to catch regressions.
+UC-03 Variation Analyzer: Identifies deviations from the "Golden Template".
+Epic 2: Automation
+UC-04 ForgeRock Mapper: Converts ForgeRock/AM scripts to B2C TechnicalProfiles.
+UC-05 Snippet Generator: Creates standard XML blocks (OIDC/SAML) from form inputs.
+UC-06 Auto-Checklist: Generates dynamic migration task lists per member.
+Epic 3: Diagnostics
+UC-07 Failure Diagnosis: Analyzes Trace Logs to identify root causes (certs, claims).
+UC-08 Journey Validator: Visualizes and validates User Journey orchestration steps.
+Epic 4: Knowledge
+UC-09 Discovery Intelligence: Extracts requirements from meeting notes/transcripts.
+UC-10 Knowledge Base: Q&A interface for migration best practices.
+Epic 5: Agentic
+UC-11 Migration Agent: Semi-autonomous execution of simple tasks.
+UC-12 Orchestrator: Vision for end-to-end fleet management. 3. Quick Start & Installation
+Prerequisites
+Python 3.9+
+Gemini API Key
+Installation
+
+# Install dependencies
+
+pip install -r requirements.txt
+Launch
+
+# Run the Studio
+
+streamlit run app.py
+Access at http://localhost:8501
+
+4. Feature Demo Script (Use Data/ Folder)
+   ✅ Epic 1: Validation
+   Go to "Epic 1: Validation" -> "UC-01: Checker".
+   Upload
+   Data/b2c_policy_invalid.xml
+   -> See BLOCKER (Missing Sections).
+   Click "Analyze Fixes with AI" -> See AI write the missing XML.
+   Upload
+   Data/b2c_policy_valid.xml
+   -> See GREEN Status.
+   ⚡ Epic 2: Automation
+   Go to "Epic 2: Automation" -> "UC-04: Mapper".
+   Paste content from
+   Data/forgerock_config.txt
+   .
+   Click
